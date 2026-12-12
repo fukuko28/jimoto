@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>うちの地元じゃ当たり前</title>
+<meta name="claude:search" content="「うちの地元じゃ当たり前」という名前の、指スマ、じゃんけん、あっち向いてホイ、CCレモンなどの手遊びに、極端な必殺の一手を配る対面プレイ用アプリの試作品。1台のスマホを囲んで2〜4人で遊び、画面は座る向きに合わせて分かれる。オリジナルルールや自作の技も追加できる。紺とレモン色のゲーム風デザインで、パーティーゲームや手遊びバトルの補助ツール。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#1B2340;--navy2:#26315A;--navy3:#323F70;--lemon:#F5C83B;--cream:#FAF6EC;--soft:#C9D0E3;--orange:#FF9F5A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.55 'Noto Sans JP',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.maru{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;margin:0;line-height:1.2}
+p{margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:8px 18px;font-weight:700;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:16px;color:var(--cream);background:var(--navy3)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+.pri{background:var(--lemon);color:var(--navy)}
+.ghost{background:transparent;color:var(--soft);border:2px solid var(--navy3)}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:11px 13px;border-radius:14px;border:2px solid var(--navy3);background:var(--navy2);color:var(--cream)}
+label{font-size:14px;color:var(--soft);display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.setup{max-width:560px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.brand h1{font-size:clamp(32px,10vw,44px);line-height:1.15;white-space:nowrap;font-weight:900;color:var(--lemon)}
+.brand p{font-size:14px;color:var(--soft)}
+.hero{background:var(--lemon);color:var(--navy);border-radius:26px;padding:22px 20px}
+.hero h2{font-size:28px;font-weight:900}
+.hero>p{margin-top:6px;font-weight:500;font-size:15px}
+.talk{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:14px;border-top:2px dashed rgba(27,35,64,.25)}
+.bub{background:var(--navy);color:var(--cream);border-radius:18px;padding:8px 14px;font-weight:700;font-size:clamp(14px,4vw,16px);white-space:nowrap;font-family:'Zen Maru Gothic',sans-serif}
+.bub.l{align-self:flex-start;border-bottom-left-radius:4px}
+.bub.r{align-self:flex-end;background:var(--cream);color:var(--navy);border-bottom-right-radius:4px}
+.sec-h{font-size:18px;font-weight:900}
+.games{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.game{border-radius:20px;background:var(--navy2);border:3px solid transparent;padding:14px;text-align:left;min-height:92px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:var(--cream)}
+.game b{font-family:'Zen Maru Gothic',sans-serif;font-size:19px}
+.game span{font-size:13px;color:var(--soft);font-weight:500;font-family:'Noto Sans JP',sans-serif}
+.game[aria-pressed=true]{border-color:var(--lemon);background:var(--navy3)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1}
+.seg button[aria-pressed=true]{background:var(--lemon);color:var(--navy)}
+.list{display:flex;flex-direction:column;gap:8px}
+.ti{background:var(--navy2);border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ti b{font-family:'Zen Maru Gothic',sans-serif;color:var(--lemon)}
+.ti p{font-size:14px;color:var(--soft)}
+.ti button{min-height:36px;padding:2px 12px;font-size:13px;flex-shrink:0}
+.rl{display:flex;gap:12px;align-items:center;flex:1;cursor:pointer;color:var(--cream);font-size:15px}
+.rl input{width:24px;height:24px;flex-shrink:0;accent-color:var(--lemon)}
+.empty{font-size:14px;color:var(--soft);padding:4px 2px}
+details{background:var(--navy2);border-radius:18px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;font-family:'Zen Maru Gothic',sans-serif}
+details form,.addr{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.addr{margin-top:0;flex-direction:row}
+.addr input{flex:1}
+.err{color:var(--orange);font-size:14px;min-height:1.2em}
+.note{font-size:13px;color:var(--soft)}
+</style>
+<main class="setup" id="setup">
+  <div class="brand"><h1>うちの地元じゃ<br>当たり前</h1><p>試作品・1台で対面プレイ</p></div>
+  <div class="hero">
+    <h2>あの頃のあの遊びに<br>自分だけの進化を</h2>
+    <p>アプリが全員に特殊ルールを配ります。スマホを真ん中に置いて、いざ勝負。</p>
+    <div class="talk" aria-label="遊んでいる時の会話の例"><p class="bub l">「おい、なんだよそのルール！」</p><p class="bub r">「うちの地元じゃ常識だけど？」</p></div>
+  </div>
+
+  <h2 class="sec-h">手遊びをえらぶ</h2>
+  <div class="games" id="games" role="group" aria-label="手遊び"></div>
+
+  <h2 class="sec-h">人数</h2>
+  <div class="seg" id="seg" role="group" aria-label="人数"><button data-n="2" aria-pressed="true">2人</button><button data-n="3" aria-pressed="false">3人</button><button data-n="4" aria-pressed="false">4人</button></div>
+  <div class="two" id="names"></div>
+
+  <div class="two">
+    <label>技の数<select id="cnt"><option value="1">1人1つ</option><option value="2">1人2つ</option></select></label>
+    <label>使える回数<select id="uses"><option value="1">1試合1回</option><option value="2">1試合2回</option><option value="99">何度でも</option></select></label>
+  </div>
+
+  <h2 class="sec-h" id="rulesH">オリジナルルール</h2>
+  <p class="note">チェックを入れたルールが、この試合に追加されます。</p>
+  <div class="list" id="rules"></div>
+  <form class="addr" id="addR" novalidate><input id="rT" maxlength="40" placeholder="例：2連続ガードは禁止" aria-label="追加するルール"><button class="pri" type="submit">追加</button></form>
+
+  <button class="pri" id="go">技を配って対戦</button>
+
+  <h2 class="sec-h" id="poolH">この手遊びの技</h2>
+  <div class="list" id="pool"></div>
+  <details>
+    <summary>自分で技をつくる</summary>
+    <form id="addF" novalidate>
+      <label>技の名前<input id="fN" maxlength="10" placeholder="例：ガード封じ"></label>
+      <label>効果<textarea id="fD" rows="2" maxlength="60" placeholder="例：相手は2連続でガードできない"></textarea></label>
+      <p class="err" id="fE"></p>
+      <button class="pri" type="submit">この手遊びに追加</button>
+    </form>
+  </details>
+  <p class="note">オリジナルルールと自作の技は、このブラウザの中だけに保存されます。</p>
+</main>
+
+<style>
+.table{position:fixed;inset:0;display:none;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);background:var(--navy)}
+.table.on{display:grid}
+.side{display:grid;gap:2px;min-height:0}
+.half{padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0;background:var(--navy)}
+.half.up{transform:rotate(180deg);background:#202A4C}
+.side .half:nth-child(2){background:#232D52}
+.side .half.up:nth-child(2){background:#1D2647}
+.who{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.who h3{font-size:19px;font-weight:900;overflow-wrap:anywhere}
+.wins{font-size:13px;color:var(--soft);white-space:nowrap}
+.tc{background:var(--cream);color:var(--navy);border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.tc .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.tc h4{font-size:20px;font-weight:900}
+.tc p{font-size:13px;font-weight:500}
+.tc .use{background:var(--navy);color:var(--lemon);flex-shrink:0;padding:6px 14px;font-size:15px}
+.tc .left{font-size:11px;color:#C9D0E3;display:block;font-weight:500}
+.tc.done{opacity:.5}
+.many .tc{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}
+.many .tc h4{font-size:17px}
+.many .tc p{font-size:12px}
+.many .who h3{font-size:16px}
+.cc{display:flex;align-items:center;gap:8px;justify-content:center}
+.cc button{width:44px;padding:0;font-size:22px}
+.cc output{font-family:'Zen Maru Gothic',sans-serif;font-size:28px;font-weight:900;color:var(--lemon);min-width:2.5ch;text-align:center;display:block}
+.cc span{font-size:12px;color:var(--soft)}
+.winb{margin-top:auto;background:transparent;border:2px solid var(--lemon);color:var(--lemon)}
+.pts{margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex:1}
+.dots span{width:22px;height:22px;border-radius:50%;border:3px solid var(--lemon)}
+.dots span.on{background:var(--lemon)}
+.pts .pdec{width:44px;padding:0;font-size:22px}
+.pts .pinc{flex-shrink:0}
+.mid{background:var(--lemon);color:var(--navy);padding:8px 72px 8px 12px;display:flex;align-items:center;gap:8px}
+.mid .lab{flex:1;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:19px;text-align:center;line-height:1.1}
+.mid button{background:var(--navy);color:var(--cream);min-height:44px;padding:6px 14px;font-size:15px}
+</style>
+<section class="table" id="table" aria-label="対戦画面">
+  <div class="side" id="top"></div>
+  <div class="mid">
+    <button id="back">戻る</button>
+    <p class="lab">顔を見て勝負！</p>
+    <button id="ruleB">ルール</button>
+  </div>
+  <div class="side" id="bot"></div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(15,20,40,.95);display:none;flex-direction:column;align-items:center;justify-content:space-around;padding:20px;z-index:5;text-align:center;gap:12px}
+.ov.on{display:flex}
+.burst{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:440px}
+.burst .k{font-size:15px;color:var(--soft);font-weight:700}
+.burst h2{font-size:clamp(38px,11vw,62px);font-weight:900;color:var(--lemon);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.burst p{font-size:17px}
+.burst ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;text-align:left}
+.burst li{background:var(--navy2);border-radius:14px;padding:8px 14px;font-size:16px}
+.flip{transform:rotate(180deg)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.res{position:fixed;inset:0;background:var(--navy);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;z-index:6;text-align:center}
+.res.on{display:flex}
+.res h2{font-size:40px;font-weight:900;color:var(--lemon)}
+.res .sc{font-size:18px;font-family:'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;gap:2px}
+.res .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="必殺の一手">
+  <div class="burst flip" aria-hidden="true"><p class="k" id="ovK2"></p><h2 id="ovN2"></h2><p id="ovD2"></p></div>
+  <button class="pri" id="ovX">勝負にもどる</button>
+  <div class="burst"><p class="k" id="ovK"></p><h2 id="ovN"></h2><p id="ovD"></p></div>
+</div>
+<div class="ov" id="rov" role="dialog" aria-modal="true" aria-label="この試合のルール">
+  <div class="burst flip" aria-hidden="true" id="rl2"></div>
+  <button class="pri" id="rovX">閉じる</button>
+  <div class="burst" id="rl1"></div>
+</div>
+<div class="res" id="res" role="dialog" aria-modal="true" aria-label="結果">
+  <p class="maru">勝負あり</p>
+  <h2 id="resW"></h2>
+  <div class="sc" id="resS"></div>
+  <div class="row"><button class="pri" id="next">次の試合（技を配り直す）</button><button id="toSet">設定にもどる</button></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const GAMES={
+ yubi:{name:'指スマ',sub:'親指を上げる数を当てる',techs:[
+  ['ハイ','指を上げていた相手が脱落'],
+  ['ロー','両手とも下げていた相手が脱落'],
+  ['ダブルコール','数字を2つ言える。どちらかが当たれば成功']]},
+ jan:{name:'じゃんけん',sub:'3本先取で勝負',first:3,techs:[
+  ['二刀流','両手で出して、どちらかが勝てば勝ち'],
+  ['倍プッシュ','このターンに勝てば、2勝分になる'],
+  ['ライフ追加','相手に1本取られても、1回だけなかったことにできる']]},
+ acchi:{name:'あっち向いてホイ',sub:'指と顔の向きの勝負',techs:[
+  ['二方向指し','指を2方向に同時に向けられる'],
+  ['フェイント','ホイ、ホイの2連続で当てないと決着しない'],
+  ['後出しの権利','2ターンの間、じゃんけんを勝ちにする']]},
+ cc:{name:'CCレモン',sub:'チャージ・攻撃・防御',cc:true,techs:[
+  ['ミラー','攻撃をはね返す'],
+  ['全力砲','チャージ5つで、防御ごと貫く'],
+  ['へそくり','最初から1チャージ持った状態で始められる'],
+  ['ガード封じ','相手は2連続でガードできない']]}
+};
+
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let custom=load('urawaza-techs-v2',{}), rules=load('urawaza-rules-v1',{});
+const pool=g=>GAMES[g].techs.map(([n,d])=>({n,d})).concat((custom[g]||[]).map(t=>({...t,mine:true})));
+const activeRules=()=>(rules[st.g]||[]).filter(r=>r.on).map(r=>r.t);
+
+const st={g:'yubi',n:2,names:['プレイヤー1','プレイヤー2','プレイヤー3','プレイヤー4'],wins:[0,0,0,0],hands:[],charge:[0,0,0,0],pts:[0,0,0,0]};
+
+let ac=null;
+const beep=hi=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=hi?'square':'sine';o.frequency.value=hi?880:520;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(hi?.22:.16,ac.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.15);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.17)}catch(e){}};
+
+/* seating: bottom side = first half, top side = the rest */
+const seats=()=>{const b=Math.ceil(st.n/2);return{bot:[...Array(b).keys()],top:[...Array(st.n-b).keys()].map(i=>i+b)}};
+
+/* setup */
+const renderGames=()=>{
+  $('#games').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="game" data-g="${k}" aria-pressed="${k===st.g}"><b>${g.name}</b><span>${g.sub}</span></button>`).join('');
+  $$('.game').forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;renderGames();renderPool();renderRules()}));
+};
+const renderNames=()=>{
+  const s=seats();
+  $('#names').innerHTML=[...Array(st.n).keys()].map(i=>`<label>${s.bot.includes(i)?'手前側':'向かい側'}<input data-i="${i}" maxlength="8" value="${esc(st.names[i])}"></label>`).join('');
+  $$('#names input').forEach(inp=>inp.addEventListener('input',()=>{st.names[+inp.dataset.i]=inp.value}));
+};
+$$('#seg button').forEach(b=>b.addEventListener('click',()=>{st.n=+b.dataset.n;$$('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderNames()}));
+
+const renderRules=()=>{
+  $('#rulesH').textContent=`オリジナルルール（${GAMES[st.g].name}）`;
+  const rs=rules[st.g]||[];
+  $('#rules').innerHTML=rs.length?rs.map((r,i)=>`<div class="ti"><label class="rl"><input type="checkbox" data-i="${i}" ${r.on?'checked':''}>${esc(r.t)}</label><button class="ghost" data-d="${i}">消す</button></div>`).join(''):'<p class="empty">まだありません。下から追加できます。</p>';
+  $$('#rules input').forEach(c=>c.addEventListener('change',()=>{rules[st.g][+c.dataset.i].on=c.checked;put('urawaza-rules-v1',rules)}));
+  $$('#rules button').forEach(b=>b.addEventListener('click',()=>{rules[st.g].splice(+b.dataset.d,1);put('urawaza-rules-v1',rules);renderRules()}));
+};
+$('#addR').addEventListener('submit',e=>{
+  e.preventDefault();const t=$('#rT').value.trim();if(!t)return;
+  (rules[st.g]=rules[st.g]||[]).push({t,on:true});put('urawaza-rules-v1',rules);$('#rT').value='';renderRules();
+});
+
+const renderPool=()=>{
+  $('#poolH').textContent=`${GAMES[st.g].name}の技`;
+  const base=GAMES[st.g].techs.length;
+  $('#pool').innerHTML=pool(st.g).map((t,i)=>`<div class="ti"><div><b>${esc(t.n)}</b><p>${esc(t.d)}</p></div>${t.mine?`<button class="ghost" data-i="${i-base}">消す</button>`:''}</div>`).join('');
+  $$('#pool button').forEach(b=>b.addEventListener('click',()=>{custom[st.g].splice(+b.dataset.i,1);put('urawaza-techs-v2',custom);renderPool()}));
+};
+$('#addF').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('#fN').value.trim(),d=$('#fD').value.trim();
+  if(!n||!d){$('#fE').textContent='技の名前と効果を入れてください';return}
+  $('#fE').textContent='';(custom[st.g]=custom[st.g]||[]).push({n,d});put('urawaza-techs-v2',custom);$('#fN').value='';$('#fD').value='';renderPool();
+});
+
+/* deal */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const deal=()=>{
+  const cnt=+$('#cnt').value,uses=+$('#uses').value,need=cnt*st.n;
+  let deck=shuffle(pool(st.g));
+  while(deck.length<need)deck=deck.concat(shuffle(pool(st.g)));
+  st.hands=[...Array(st.n).keys()].map(pi=>{const own=[];for(let k=0;k<cnt;k++){let i=deck.findIndex(t=>!own.some(o=>o.n===t.n));if(i<0)i=0;own.push({...deck[i],left:uses});deck.splice(i,1)}return own});
+  st.charge=st.hands.map(h=>h.some(t=>t.n==='へそくり')?1:0).concat([0,0,0,0]).slice(0,4);st.pts=[0,0,0,0];
+  render();
+};
+const usesTxt=t=>t.left>=99?'何度でも':`残り${t.left}回`;
+const cell=pi=>{
+  const g=GAMES[st.g];
+  return `<div class="who"><h3>${esc(st.names[pi])}</h3><p class="wins">${st.wins[pi]}勝</p></div>`+
+    st.hands[pi].map((t,ti)=>`<div class="tc${t.left<=0?' done':''}"><div class="tx"><h4>${esc(t.n)}</h4><p>${esc(t.d)}</p></div><button class="use" data-p="${pi}" data-t="${ti}" ${t.left<=0?'disabled':''}>使う！<span class="left">${usesTxt(t)}</span></button></div>`).join('')+
+    (g.cc?`<div class="cc"><button class="dec" data-p="${pi}" aria-label="チャージを減らす">−</button><div><output>${st.charge[pi]}</output><span>チャージ</span></div><button class="inc" data-p="${pi}" aria-label="チャージを増やす">＋</button></div>`:'')+
+    (g.first?`<div class="pts"><p class="dots" aria-label="${st.pts[pi]}本">${Array.from({length:g.first},(_,i)=>`<span class="${i<st.pts[pi]?'on':''}"></span>`).join('')}</p><button class="pdec" data-p="${pi}" aria-label="1本取り消す">−</button><button class="pinc pri" data-p="${pi}">1本取った！</button></div>`:`<button class="winb" data-p="${pi}">勝ち！</button>`);
+};
+const render=()=>{
+  const s=seats(),many=st.n>2;
+  $('#top').style.gridTemplateColumns=`repeat(${s.top.length},minmax(0,1fr))`;
+  $('#bot').style.gridTemplateColumns=`repeat(${s.bot.length},minmax(0,1fr))`;
+  $('#top').innerHTML=s.top.map(pi=>`<div class="half up${many?' many':''}">${cell(pi)}</div>`).join('');
+  $('#bot').innerHTML=s.bot.map(pi=>`<div class="half${many?' many':''}">${cell(pi)}</div>`).join('');
+  $('#ruleB').textContent=`ルール${activeRules().length?`（${activeRules().length}）`:''}`;
+  $$('.use').forEach(b=>b.addEventListener('click',()=>fire(+b.dataset.p,+b.dataset.t)));
+  $$('.inc').forEach(b=>b.addEventListener('click',()=>{st.charge[+b.dataset.p]++;render()}));
+  $$('.dec').forEach(b=>b.addEventListener('click',()=>{const p=+b.dataset.p;st.charge[p]=Math.max(0,st.charge[p]-1);render()}));
+  $$('.winb').forEach(b=>b.addEventListener('click',()=>win(+b.dataset.p)));
+  $$('.pinc').forEach(b=>b.addEventListener('click',()=>{const p=+b.dataset.p;st.pts[p]++;beep(false);if(st.pts[p]>=GAMES[st.g].first)win(p);else render()}));
+  $$('.pdec').forEach(b=>b.addEventListener('click',()=>{const p=+b.dataset.p;st.pts[p]=Math.max(0,st.pts[p]-1);render()}));
+};
+
+/* fire a technique */
+const fire=(p,t)=>{
+  const tech=st.hands[p][t];if(tech.left<=0)return;
+  if(tech.left<99)tech.left--;
+  const k=`${st.names[p]}の必殺の一手`;
+  [['#ovK',k],['#ovN',tech.n],['#ovD',tech.d],['#ovK2',k],['#ovN2',tech.n],['#ovD2',tech.d]].forEach(([s,v])=>$(s).textContent=v);
+  $$('#ov h2').forEach(h=>{h.style.animation='none';void h.offsetWidth;h.style.animation=''});
+  beep(true);setTimeout(()=>beep(true),140);
+  $('#ov').classList.add('on');$('#ovX').focus();render();
+};
+$('#ovX').addEventListener('click',()=>$('#ov').classList.remove('on'));
+
+/* rules overlay */
+$('#ruleB').addEventListener('click',()=>{
+  const rs=activeRules();
+  const html=`<p class="k">この試合のルール</p><h2 style="font-size:32px">${esc(GAMES[st.g].name)}</h2>`+(rs.length?`<ul>${rs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'<p>オリジナルルールはありません</p>')+(GAMES[st.g].first?`<p>${GAMES[st.g].first}本先取</p>`:'');
+  $('#rl1').innerHTML=html;$('#rl2').innerHTML=html;$('#rov').classList.add('on');$('#rovX').focus();
+});
+$('#rovX').addEventListener('click',()=>$('#rov').classList.remove('on'));
+
+/* flow */
+$('#go').addEventListener('click',()=>{
+  st.names=st.names.map((n,i)=>String(n||'').trim()||`プレイヤー${i+1}`);
+  deal();$('#setup').hidden=true;$('#table').classList.add('on');
+  if(activeRules().length)$('#ruleB').click();
+});
+$('#back').addEventListener('click',()=>{$('#table').classList.remove('on');$('#setup').hidden=false});
+const win=p=>{
+  st.wins[p]++;$('#resW').textContent=`${st.names[p]}の勝ち！`;
+  $('#resS').innerHTML=[...Array(st.n).keys()].map(i=>`<span>${esc(st.names[i])}　${st.wins[i]}勝</span>`).join('');
+  $('#res').classList.add('on');$('#next').focus();
+};
+$('#next').addEventListener('click',()=>{$('#res').classList.remove('on');deal()});
+$('#toSet').addEventListener('click',()=>{$('#res').classList.remove('on');$('#table').classList.remove('on');$('#setup').hidden=false;window.scrollTo(0,0)});
+
+renderGames();renderNames();renderRules();renderPool();
+}
+</script>
+</body>
+</html>
